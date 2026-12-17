@@ -1,0 +1,38 @@
+set cut_paste_input [stack 0]
+push $cut_paste_input
+Group {
+ name MistLift
+ addUserKnob {20 Ink}
+ addUserKnob {7 Start R 0 1000}
+ Start 1
+ addUserKnob {7 Duration R 1 120}
+ Duration 24
+ addUserKnob {7 Texture R 0 3}
+ Texture 1
+}
+Input {
+ inputs 0
+ name Source
+ ypos 0
+}
+Expression {
+ expr0 r
+ expr1 clamp(clamp((frame-parent.Start)/max(1,parent.Duration))-4*clamp((frame-parent.Start)/max(1,parent.Duration))*(1-clamp((frame-parent.Start)/max(1,parent.Duration)))*(10*(y/height-.5)+5*(x/width-.5)+parent.Texture*(5*noise(x/499,y/237,18)+2.2*noise(x/92,y/98,17)))/24)
+ expr2 0
+ expr3 1
+ name Absorption
+ ypos 72
+}
+Expression {
+ expr0 g*g*(3-2*g)
+ expr1 g*g*(3-2*g)
+ expr2 g*g*(3-2*g)
+ expr3 g*g*(3-2*g)
+ name Develop
+ ypos 144
+}
+Output {
+ name Result
+ ypos 216
+}
+end_group

@@ -1,0 +1,20 @@
+float x=@P.x; int i=(int)@P.y;
+float f=350. + 24.*chf("seconds"); float h=smooth(365.,556.,f);
+float lean=sin(x*.0065+.4)+.62*sin(x*.013+.9)+.28*sin(x*.021+.81);
+float center=465+48*sin(.004*x-.94)+19*lean;
+float run=smooth(370.,532.,f+.045*(x-760.));
+float spread=smooth(396.,591.,f-abs(x-620.)*.018);
+float v=20*lean+8*sin(.041*x+i*2.91);
+float l=smooth(790.,111.,x);
+float r=smooth(860.,1550.,x);
+float anchor=540+45*sin(.004*x-1.21);
+float y=lerp(center,anchor,spread);
+if(i==0)y-=spread*(135.+71*l+63*r+v);
+if(i==1)y+=spread*(73.+100*l+125*r-v);
+if(i==2)y+=spread*(33+26*l-22*r+.27*v);
+if(i==3)y-=spread*(48+30*r-15*l+.25*v);
+@P=set(x,-y,run*(1.-smooth(620.,716.,f)));
+f@wet=spread;
+
+f@Alpha=@P.z;
+@P.z=0;

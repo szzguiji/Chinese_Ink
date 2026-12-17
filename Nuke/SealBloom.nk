@@ -1,0 +1,38 @@
+set cut_paste_input [stack 0]
+push $cut_paste_input
+Group {
+ name SealBloom
+ addUserKnob {20 Ink}
+ addUserKnob {7 Start R 0 1000}
+ Start 1
+ addUserKnob {7 Duration R 1 120}
+ Duration 24
+ addUserKnob {7 Texture R 0 3}
+ Texture 1
+}
+Input {
+ inputs 0
+ name Source
+ ypos 0
+}
+Expression {
+ expr0 r
+ expr1 clamp(clamp((frame-parent.Start)/max(1,parent.Duration))-4*clamp((frame-parent.Start)/max(1,parent.Duration))*(1-clamp((frame-parent.Start)/max(1,parent.Duration)))*(0+parent.Texture*(2.4*noise(x/16,y/11,42)+1.2*noise(x/4,y/5,8)))/24)
+ expr2 0
+ expr3 1
+ name Absorption
+ ypos 72
+}
+Expression {
+ expr0 r*g*0.6352941
+ expr1 r*g*0.2078431
+ expr2 r*g*0.1490196
+ expr3 r*g
+ name Develop
+ ypos 144
+}
+Output {
+ name Result
+ ypos 216
+}
+end_group

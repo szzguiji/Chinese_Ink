@@ -4,7 +4,7 @@ import json
 import hou
 
 BASE = Path(__file__).resolve().parent
-KINDS = ("Dragon", "Fish", "Flock", "Drop", "Pine")
+KINDS = ("Dragon", "Fish", "Flock", "Drop", "Pine", "Rain", "River")
 
 
 def source(name):
@@ -39,6 +39,10 @@ g.createPoints([(cos(j*2*pi/n), sin(i*pi/256), sin(j*2*pi/n))
 g.createPolygons([(i*n+j, (i+1)*n+j, (i+1)*n+(j+1)%n, i*n+(j+1)%n)
                   for i in range(256) for j in range(n)])
 """
+    if kind == "Rain":
+        return header + "g.createPoints([(i, 0, 0) for i in range(35)])"
+    if kind == "River":
+        return header + "for i in range(4): stroke([(x*10., i, 0.) for x in range(161)])"
     paths = json.loads(source("Pine.json"))
     return header + "paths = " + repr(paths) + """
 import numpy as np
