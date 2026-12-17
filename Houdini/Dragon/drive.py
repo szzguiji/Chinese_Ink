@@ -9,7 +9,7 @@ def cue(t,keys):
  x,y=np.array(keys).T
  i=np.clip(np.searchsorted(x,t)-1,0,len(x)-2)
  return y[i]+(y[i+1]-y[i])*S((t-x[i])/(x[i+1]-x[i]))
-def motion():
+def motion(with_effort=False):
  hz=96
  t=np.arange(-576,1537)/hz
  d=np.linspace(0,32,451)
@@ -71,4 +71,11 @@ def motion():
  pos=np.zeros_like(F)
  pos[:,1:]=-np.cumsum(unit(F[:,1:]+F[:,:-1]),axis=1)*(32/450)
  pos+=path[:,None]
- return [a[576:1920:2].copy() for a in (pos,F,U,N,v)]
+ channels=(pos,F,U,N,v)
+ if with_effort:
+  k=-np.gradient(F,32/450,axis=1)
+  bend=np.stack([(k*U).sum(-1),(k*N).sum(-1)],-1)
+  M=np.tanh(sum((a/17)*G(T,k-.28+(18-d)*.025,r+.08) for k,r,a in strokes))
+  M+=.63*G(T,7.63,.31)*G(d,16,6)
+  channels=(pos,F,U,N,bend,M)
+ return [a[576:1920:2].copy() for a in channels]

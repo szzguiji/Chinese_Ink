@@ -23,6 +23,10 @@ node = ink.create("Flock", start=1, speed=1.0)
 
 鱼、鸟、松使用纸面坐标，向右为正 X，向下为负 Y。龙头朝正 X，背朝正 Y。选中节点后在视口按 H 可查看整体。
 
+### Otis 肌肉与软组织
+
+[独立 HDA](Houdini/Otis/InkMuscleTissue.hda) 可用两点引导线驱动多组局部肌束。在上方 Python 环境执行 `import ink_otis`，用 `ink_otis.create()` 试用双层求解，或用 `ink_otis.dragon()` 生成带 28 组肌束和皮肤滑移的龙。详见[接线与参数说明](Houdini/Otis/README.md)。
+
 ## 遮罩与 Nuke
 
 Masks 里的灰度 PNG 按原始数据读取，白色对应浓墨，黑色对应留白。MountainsFar、MountainsMid、Ridge、BanksNear 可独立分层。DragonHead 是独立龙首笔触。
