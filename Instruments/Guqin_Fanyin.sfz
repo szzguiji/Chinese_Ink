@@ -1,0 +1,9 @@
+// See Credits.txt for source, license and modifications.
+<group> ampeg_release=0.24 volume=-6
+<region> sample=Guqin/Fanyin_1_127.08Hz.wav lokey=44 hikey=48 pitch_keycenter=47 tune=-50
+<region> sample=Guqin/Fanyin_2_143.38Hz.wav lokey=49 hikey=51 pitch_keycenter=50 tune=41
+<region> sample=Guqin/Fanyin_3_170.48Hz.wav lokey=52 hikey=53 pitch_keycenter=53 tune=41
+<region> sample=Guqin/Fanyin_4_191.66Hz.wav lokey=54 hikey=55 pitch_keycenter=55 tune=39
+<region> sample=Guqin/Fanyin_5_215.78Hz.wav lokey=56 hikey=58 pitch_keycenter=57 tune=34
+<region> sample=Guqin/Fanyin_6_255.52Hz.wav lokey=59 hikey=60 pitch_keycenter=60 tune=41
+<region> sample=Guqin/Fanyin_7_288.16Hz.wav lokey=61 hikey=65 pitch_keycenter=62 tune=33

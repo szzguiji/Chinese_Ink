@@ -1,0 +1,177 @@
+float frame24 = 1081.0 + 24.0 * chf("seconds");
+float u=@P.x;float side=@P.y;int i=int(@P.z);
+float k=rand(i*91+1.94),w=rand(i*31.2+87.3),z=rand(i*124.6+5.31);
+float dt=(frame24-1081.)/24.;
+float lag=i==0?0.:.63+i*.126+.33*z;
+float b=dt-lag;
+if(!i)b-=.045*(1.-smooth(.39,1.31,dt));
+float fly=smooth(.18,4.36,b),up=smooth(5.35,10.92,dt);
+float x=1156+24*sin(b*2.1)+169*smooth(0,1.41,b)-smooth(0.,.83,b)*(i?311.*z:0.);
+float y=390+smooth(0.,1.31,b)*(i?(w-.5)*373.:0.)+63*smooth(0,.22,b)*(1.-smooth(.22,.68,b))-127*smooth(.23,1.74,b);
+int flock=i%3;
+float v=floor(i/3.)/4.;
+float lane=flock==0?303.:flock==1?720.:1156.;
+float level=flock==0?287.:flock==1?179.:353.;
+x=lerp(x,i?lane+337*(v-.5):794.,fly)+fly*89*sin(1.06*b+5*w);
+y=lerp(y,i?level+127*v+105*(k-.5):296.,fly)+fly*58*sin(1.38*b+3*w);
+x=lerp(x,257+715*z+48*(dt-10.),up);
+y=lerp(y,509+175*k+68*cos(b*.77),up);
+float dive=smooth(3.19,5.84,dt)*(1.-smooth(6.14,7.82,dt));
+y+=dive*(i?65.:189.);
+float wing=(i?17+39*z:107.)*(.04+.96*smooth(.1,.68,b))*(1-.922*up);
+if(!i){
+ float fold=1-smooth(.12,.74,b);
+ x-=83*(1-smooth(.01,1.24,b));
+ y+=84*(1-smooth(0.,.86,b))-56*smooth(0.,.19,b)*(1-smooth(.19,.79,b));
+ wing=107*(.33+.67*smooth(.12,1.02,b))*(1-.922*up);
+}
+float beat=(i?7.2+3.74*w:8.69)*b+4*w+.51*sin(b*2.87);
+float glide=smooth(.03,.78,sin(b*1.93+5*k));
+if(i==0)glide=max(glide,smooth(4.56,5.38,dt)*(1.-smooth(6.14,6.68,dt)));
+float roll=.31*sin(b*2.19+z*7.)+.17*sin(b*.79)+.14*(w-.5);
+float bank=sin(1.18*b+z*12.2);
+roll+=.34*bank*(i?.87:.47)+.16*sin(2.33*b+4*z);
+float brace=smooth(.31,.84,side*bank);
+float tuck=brace*smooth(-.24,.76,cos(beat*.43+4*k));
+float arm=smooth(.0,.53,u),tip=smooth(.37,1.,u);
+float lead=beat-(.46+.23*k)*tip+.09*side;
+float lift=(.57*sin(lead)+.092)*(1-.91*glide)+(.09+.17*k)*glide;
+float span=sqrt(max(.29,1.-lift*lift));
+float xd=side*u*(span+.065*sin(beat)*tip)*(1.+side*(.15+.06*w)*sin(b*1.51));
+float yd=-u*lift-(.109+.092*z)*sin(u*3.14)+(.05+.155*w)*tip+.08*side*u;
+xd*=1-.55*tuck-.29*brace*tip;
+yd+=.21*tip*sin(beat-.83+side*k)*(1-glide)+.21*tip*tuck-.21*arm*brace+.118*sin(3.14159*u)*bank;
+float depth=wing*(.43*tip+.18*sin(beat)*arm+.39*side*u*sin(.86*b));
+float px=x+(xd*cos(roll)-yd*sin(roll))*wing+depth*.32;
+float py=y+(yd*cos(roll)+xd*sin(roll))*wing+depth*.14;
+// Fold by depth and by the leading shoulder, never scale the whole flock in unison.
+float distant=(i==0?0.:1.)*smooth(.09,1.24,b);
+float rhythm=sin(1.64*b+6.1*w);
+float farbank=sin(.92*b+9.3*z);
+float plane=smooth(-.53,.79,farbank);
+float speed=1.05+(.34*w-.15)*sin(b+.45*i);
+float inturn=smooth(-.49,.77,side*farbank);
+float arc=sin(3.14159*u);
+float soar=smooth(-.17,.5,cos(1.12*b+.87*i));
+float hooked=smooth(-.07,.77,sin(beat*.66+2.97*k));
+float flap=(1-soar)*sin(beat+.13*side-.92*tip);
+float wrist=pow(max(0.,u-.48)*1.923,1.15);
+float strength=.71+.32*z+.27*rhythm;
+float turn=sin(.76*b+4.7*w);
+float lift2=flap*(.54+.22*k)+(.12+.22*w)*soar;
+float arm2=sin(3.141592*pow(u,1.28));
+float reach=1-.405*inturn*smooth(.01,.95,abs(farbank))-.066*hooked*inturn;
+float longstroke=i%3==0?1.:.0;
+float petal=i%3==1?1.:.0;
+float dx2=side*(u*(1.06+.14*soar+.09*longstroke)*reach*(1-.18*abs(flap))-.04*inturn*hooked*wrist+.018*arm2);
+float dy2=-u*lift2-(.159+.124*z-.081*longstroke)*arm2*(1-.49*soar)+(.027+.096*inturn+.04*flap-.088*longstroke)*wrist;
+dy2+=.145*side*turn*u-.096*inturn*arm2+.083*wrist*(1-soar)*cos(beat-.93);
+dy2+=.16*petal*arc*side+.137*longstroke*wrist*sin(beat-.94);
+float tilt=.57*turn+.23*rhythm+.18*farbank;
+float ax=dx2*cos(tilt)-dy2*sin(tilt);
+float ay=dy2*cos(tilt)+dx2*sin(tilt);
+float deep=wing*(.37*side*u*turn+.36*tip+.204*arm*flap);
+float stagger=sin(i*5.46+b*.86);
+float spreadX=68*stagger+47*turn+76*(z-.45);
+float spreadY=62*sin(i*4.02+b*1.02)+24*rhythm+47*(w-.36);
+float extension=distant*(1-.76*up);
+float grow=.98+.27*k+.085*rhythm;
+px=lerp(px,x+ax*wing*grow+.19*deep,distant)+spreadX*extension;
+py=lerp(py,y+ay*wing*grow+.14*deep,distant)+spreadY*extension;
+depth=lerp(depth,deep,distant);
+
+
+@P=set(px,-py,depth);
+f@pressure=wing*(1+.38*side*bank+.14*sin(beat+u*3))*(.77+.53*k)*((.036+.067*sin(3.14*u)+.021*sin(9*u+.5))*pow(1-u,.72)+.004);
+f@wet=smooth(-.04,.06,b)*(i?smooth(.09,.55,b):1.)*(1.-smooth(i<2?10.46:8.41,i<2?11.:10.21,dt))*(i?(.31+.65*k)*(.87+.13*sin(2*b+z*8)):1.)*(1.-.15*up);
+
+float wetSide=1-.34*inturn*(.48+.52*abs(farbank));
+float taper=pow(max(0.,1-u),.69);
+float nib=.051+.097*pow(max(0.,sin(3.14159*pow(u,.79))),1.52)+.029*arm;
+float load=(.91+.36*z+.19*smooth(.23,.84,cos(b*1.7+5*k)))*(.92+.2*flap);
+f@pressure=lerp(f@pressure,wing*nib*taper*(1+.21*side*turn+.19*arc)*(.73+.32*k+.32*petal-.09*longstroke),distant);
+f@wet*=lerp(1.,wetSide*load*(1.03+.23*rhythm)*(1-.33*wrist),distant);
+
+
+// Hand-set flight corridors around the principal wing. Offsets and ink ease across many flaps.
+float part=smooth(1123.,1148.,frame24)*(1-smooth(1166.,1192.,frame24));
+float cross=smooth(1138.,1166.,frame24)*(1-smooth(1181.,1209.,frame24));
+float high=smooth(1171.,1197.,frame24)*(1-smooth(1210.,1231.,frame24));
+float pass=smooth(1212.,1241.,frame24)*(1-smooth(1249.,1279.,frame24));
+float dx=0,dy=0;
+if (i==1){dx=-72.*part;dy=-52.*part;}
+if (i==2){dx=73.*cross+49.*high;dy=-19.*cross-62.*high;}
+if (i==4){dx=-38.*part-51.*cross;dy=43.*cross;}
+if (i==5){dx=11.*part+51.*cross;dy=68.*part+57.*cross-24.*high;}
+if (i==6){dx=35.*part;dy=-37.*part;}
+if (i==7){dx=42.*part-58.*cross-101.*pass;dy=-47.*part-21.*cross+92.*pass;}
+if (i==8){dx=55.*part;dy=41.*part;}
+if (i==9){dy=-31.*part-29.*cross;}
+if (i==10){dx=-59.*part+16.*cross+18.*high;dy=25.*part+32.*cross+28.*high;}
+if (i==11){dx=45.*part;dy=-12.*part;}
+if (i==12){dx=-39.*part-22.*cross;dy=-34.*cross-20.*high;}
+if (i==13){dx=86.*part+55.*cross;dy=39.*cross;}
+@P+=set(dx,-dy,0.);
+if(i!=0) f@wet*=1.-(0.1+0.085*float(i%3))*smooth(1122.,1153.,frame24)*(1.-smooth(1250.,1297.,frame24));
+
+float apart=smooth(1187.,1214.,frame24)*(1-smooth(1219.,1241.,frame24));
+if (i==12) @P+=set(61*cross,24*cross,0.);
+if (i==8) @P+=set(37*cross,31*cross,0.);
+if (i==7) @P+=set(-83*apart,31*apart,0.);
+if (i==5) @P+=set(58*apart-27*cross,57*apart+30*cross,0.);
+if (i==9) @P+=set(2*part,-38*part,0.);
+if (i==6) @P+=set(-28*part,12*part,0.);
+if (i==13) @P+=set(-31*cross,13*cross,0.);
+
+if(!i){
+ float turn=smooth(1084.,1111.,frame24)*(1-smooth(1242.,1301.,frame24));
+ float coil=sin(b*1.47+.57*side);
+ f@pressure*=1+turn*(.27*sin(5.6*u-.72*tanh(coil))+.17*coil-.18*smooth(.68,1.,u));
+ f@wet*=1-turn*(.087+.145*side*sin(b*1.27));
+ @P.y+=turn*wing*(.078*side*sin(b*2.2)*arm2+.12*tip*sin(beat-.98));
+}
+
+if(!i){
+ float fold20=1-smooth(.12,.76,b);
+ @P.x=lerp(@P.x,x+wing*u*(-.79+.24*side),fold20);
+ @P.y=lerp(@P.y,-y+wing*(.33+side*.43)*u-wing*.17*arm2,fold20);
+ f@wet*=smooth(-.055,.30,b);
+ f@pressure*=1.+.39*fold20;
+}else{
+ float rest20=1-smooth(1196.,1240.,frame24);
+ if(i==4 || i==11 || i==13) f@wet*=1.-.994*rest20;
+ if(i==8 || i==6) f@wet*=1.-.36*rest20;
+ float tuck20=.32*smooth(.12,.99,side*turn)*(1.-soar)*distant;
+ @P.x-=rest20*side*tuck20*wing*u;
+ @P.y+=rest20*wing*(.165*arm2*tuck20+.092*side*tip*sin(.81*beat+.39*i))*distant;
+}
+
+// A brush lifts differently on the inner and outer wings.
+float fade21=1-smooth(1198.,1239.,frame24);
+float waft21=sin(b*1.56+6.2*w+.24*sin(beat*.6));
+if(i==0){
+ float spring21=smooth(.13,.44,b)*(1-smooth(.47,1.19,b));
+ float drift21=smooth(.72,1.4,b)*(1-smooth(1.68,2.35,b));
+ @P.y+=spring21*(25+wing*(.16*arm2+.082*tip*side))+.19*wing*drift21*tip*side;
+ @P.x-=11*spring21;
+ f@wet*=1.-.35*fade21*smooth(-.32,.71,side*waft21)*(.42+.58*u);
+ f@pressure*=1.+fade21*(.23*sin(5.6*u+.93*side+.82*waft21)*smooth(.04,.53,u));
+}else{
+ float tip21=smooth(.1,.83,u);
+ float edge21=fade21*distant;
+ float bank21=side*sin(1.29*b+8.1*k+.56*waft21);
+ float fold21=smooth(-.14,.88,bank21);
+ float sail21=smooth(-.61,.74,waft21);
+ @P.x+=edge21*wing*side*(-.34*fold21*tip21+.116*sail21*arm2);
+ @P.y+=edge21*wing*(.226*arm2*waft21+.126*tip21*bank21-.086*fold21*tip21);
+ f@pressure*=1.+edge21*(.39*arm2*(1.-fold21)-.23*tip21*fold21+.13*bank21);
+ f@wet*=1.+edge21*(.04-.56*fold21+.06*sail21);
+}
+
+if(i>0) {
+ float near21=smooth(1140.,1160.,frame24)*(1-smooth(1172.,1203.,frame24));
+ f@wet*=1.-near21*.18;
+}
+
+f@width=max(0., f@pressure);
+f@Alpha=clamp(f@wet,0.,1.);

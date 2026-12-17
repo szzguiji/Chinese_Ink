@@ -1,0 +1,20 @@
+Guqin / 古琴
+Charlie Huang (2006) — Zheng diao, Huangzhong diao, Qiliang diao and Fanyin.
+Original recordings released into the public domain by Charlie Huang.
+https://commons.wikimedia.org/wiki/File:Zheng_diao.ogg
+https://commons.wikimedia.org/wiki/File:Huangzhong_diao.ogg
+https://commons.wikimedia.org/wiki/File:Qiliang_diao.ogg
+https://commons.wikimedia.org/wiki/File:Fanyin.ogg
+Individual strings extracted, high-pass filtered, harmonically filtered to reduce
+resonance from the preceding note, faded, level adjusted and mapped to SFZ.
+
+Xiao / 箫
+xiao-1.wav by xserra (2012), Freesound
+https://freesound.org/people/xserra/sounds/161912/
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+Notes and breaths excerpted from the HQ preview, high-pass filtered, faded
+and level adjusted. Notes mapped to SFZ. Credit xserra and retain the source,
+license and modification details when sharing or adapting these sounds.
+以上箫单音与气声取自高质量预览，经截取、高通、淡入淡出和电平调整。
+使用箫音源时请保留作者、原始链接、许可及修改说明。

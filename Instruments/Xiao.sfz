@@ -1,0 +1,8 @@
+// See Credits.txt for source, license and modifications.
+<group> ampeg_release=0.24 volume=-6
+<region> sample=Xiao/C4.wav lokey=57 hikey=61 pitch_keycenter=60 tune=-12
+<region> sample=Xiao/D4.wav lokey=62 hikey=63 pitch_keycenter=62 tune=-13
+<region> sample=Xiao/F4.wav lokey=64 hikey=66 pitch_keycenter=65 tune=-12
+<region> sample=Xiao/G4.wav lokey=67 hikey=69 pitch_keycenter=67 tune=-13
+<region> sample=Xiao/C5.wav lokey=70 hikey=74 pitch_keycenter=72 tune=-37
+<region> sample=Xiao/F5.wav lokey=75 hikey=80 pitch_keycenter=77 tune=-48

@@ -1,0 +1,18 @@
+// axisymmetric liquid core and a dragged tip, paper at -525
+float F=1.0 + 24.0 * chf("seconds");
+float t=clamp((F-1.)/36.,0.,1.);
+float d=max(0.,F-37.);
+float land=smooth(0,3.65,d);
+float drag=smooth(.49,1.,t);
+float pulse=sin(t*8.1)*.036;
+float h=85*(1.+pulse+.106*drag)*(1.-.98*land);
+float w=83/sqrt(1.+pulse+.106*drag)*(1.+.49*land);
+float z=@P.y;
+float a=atan2(@P.z,@P.x);
+float r=w*sqrt(1.-z*z)*(1.-.157*z+.012*sin(5*a+.4*t+z*6));
+r*=1.+.25*land*noise(set(cos(a)*3,sin(a)*3,z*2));
+float tip=pow(max(0.,z),6)*(.18+.24*drag)*(1.-land);
+float y=lerp(-166,-525+h,pow(t,3.21))+h*(z+tip);
+float x=348+cos(a)*r+4.2*z*z*z+2.8*sin(t*4+z*1.5);
+@P=set(x,y,sin(a)*r);
+f@wet=1.-smooth(0.,3.,d);

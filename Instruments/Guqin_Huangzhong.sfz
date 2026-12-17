@@ -1,0 +1,9 @@
+// See Credits.txt for source, license and modifications.
+<group> ampeg_release=0.24 volume=-6
+<region> sample=Guqin/Huangzhong_1_56.57Hz.wav lokey=30 hikey=35 pitch_keycenter=33 tune=-49
+<region> sample=Guqin/Huangzhong_2_71.72Hz.wav lokey=36 hikey=39 pitch_keycenter=38 tune=40
+<region> sample=Guqin/Huangzhong_3_85.32Hz.wav lokey=40 hikey=41 pitch_keycenter=41 tune=40
+<region> sample=Guqin/Huangzhong_4_95.94Hz.wav lokey=42 hikey=44 pitch_keycenter=43 tune=37
+<region> sample=Guqin/Huangzhong_5_113.82Hz.wav lokey=45 hikey=46 pitch_keycenter=46 tune=41
+<region> sample=Guqin/Huangzhong_6_127.76Hz.wav lokey=47 hikey=48 pitch_keycenter=48 tune=41
+<region> sample=Guqin/Huangzhong_7_144.05Hz.wav lokey=49 hikey=53 pitch_keycenter=50 tune=33

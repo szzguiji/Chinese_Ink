@@ -1,0 +1,13 @@
+float a=f@u; float k=f@stroke;
+float b=anoise(@P*.115+set(0,k,0));
+vector d=normalize(point(0,"P",min(@ptnum+1,@numpt-1))-point(0,"P",max(@ptnum-1,0)));
+float angle=.6*sin(12*a+.6*k)+.3*sin(39*a+k);
+float grip=1+.19*angle+.41*b+.11*d.y;
+@P+=set(-d.y,d.x,0)*(.19*f@radius*b+min(1.,f@radius)*.84*angle);
+f@width=max(.09,grip*f@radius);
+f@ink=clamp(f@strength*(.88+.14*angle+.26*anoise(@P*.045)+.15*grip),.21,1.);
+float pause=smooth(.21,.34,a)*.17+smooth(.65,.72,a)*.13;
+f@touch=f@start+f@duration*(.70*a+pause);
+f@wet=smooth(f@touch-.08,f@touch+.23,chf("seconds"));
+f@Alpha=f@wet;
+@Cd=set(f@ink,f@ink,f@ink)*f@wet;

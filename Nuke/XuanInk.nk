@@ -1,0 +1,135 @@
+set cut_paste_input [stack 0]
+push $cut_paste_input
+Group {
+ name XuanInk
+ addUserKnob {20 Ink l "Xuan Ink"}
+ addUserKnob {7 Warp l "Fibre warp" R 0 3}
+ Warp 1
+ addUserKnob {7 Radius l "Wash scale" R 0.01 4}
+ Radius 1
+ addUserKnob {7 Soft l "Soft edge"}
+ Soft 0.29
+ addUserKnob {7 Bleed}
+ Bleed 0.27
+ addUserKnob {7 Reserve l "Reserve white"}
+ Reserve 0.42
+ addUserKnob {7 Dry l "Dry tip"}
+ Dry 0.24
+ addUserKnob {7 Space l "Lift pale ink"}
+ Space 0.20
+ addUserKnob {6 Mask l "Output mask" +STARTLINE}
+}
+Input {
+ inputs 0
+ name Density
+ xpos 0
+ ypos -42
+}
+set density [stack 0]
+Expression {
+ expr0 (x+.5+parent.Warp*(noise(x/22,y/39,2)*6+noise(x/7,y/5,15)*3.5+noise(x/1.8,y/3,46)*1.6))/width
+ expr1 (y+.5+parent.Warp*(noise(x/33,y/29,31)*5.7+noise(x/9,y/8,4)*3.4+noise(x/3,y/2,11)*1.7))/height
+ expr2 0
+ expr3 1
+ name Grain_direction
+ xpos -285
+ ypos 91
+}
+push $density
+set rawInk [stack 0]
+Expression {
+ expr0 r
+ expr1 r
+ expr2 r
+ expr3 1
+ name Load
+ xpos 0
+ ypos 89
+}
+STMap {
+ inputs 2
+ uv rgb
+ name Wick_in_paper
+ xpos -167
+ ypos 178
+}
+set wick [stack 0]
+Blur {
+ channels rgb
+ size {{parent.Radius*width*28/3840.0}}
+ name Capillary_wash
+ xpos -340
+ ypos 237
+}
+set wash [stack 0]
+Blur {
+ channels rgb
+ size {{parent.Radius*width*64/3840.0}}
+ name Wet_halo
+ xpos -506
+ ypos 301
+}
+push $wash
+push $wick
+Blur {
+ channels rgb
+ size {{parent.Radius*width*4.6/3840.0}}
+ name Brush_edge
+ xpos -165
+ ypos 234
+}
+MergeExpression {
+ inputs 2
+ expr0 Br
+ expr1 Ar
+ expr2 Br
+ expr3 1
+ name Edge_and_wash
+ xpos -174
+ ypos 321
+}
+MergeExpression {
+ inputs 2
+ expr0 Br
+ expr1 Bg
+ expr2 Ar
+ expr3 1
+ name Three_scales
+ xpos -169
+ ypos 399
+}
+push $rawInk
+MergeExpression {
+ inputs 2
+ expr0 clamp(Br+parent.Soft*(Ar-Br)+parent.Bleed*(max(Ag-Ar,0)+0.49*max(Ab-Ag,0))*(1-parent.Reserve*clamp(4*abs(Br-Ag)))+(0.14+parent.Dry)*max(Ar-Ag,0)*(1-Br)-(0.46+0.29*parent.Dry)*parent.Reserve*max(Ag-Ar,0))
+ expr1 Ag
+ expr2 Ab
+ expr3 1
+ name Brush_pressure
+ xpos 0
+ ypos 469
+}
+Expression {
+ expr0 clamp(r-parent.Space*0.31*r*(1-clamp((r-.05)/.31)))
+ expr1 g
+ expr2 b
+ expr3 1
+ name Save_the_white
+ xpos 0
+ ypos 605
+}
+Expression {
+ expr0 parent.Mask?r:(244-219*r)/255.0
+ expr1 parent.Mask?r:(239-215*r)/255.0
+ expr2 parent.Mask?r:(228-207*r)/255.0
+ expr3 1
+ name Warm_xuan
+ xpos 0
+ ypos 684
+}
+Output {
+ name Output1
+ xpos 0
+ ypos 760
+}
+end_group
